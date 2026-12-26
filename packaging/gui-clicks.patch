@@ -1,0 +1,31 @@
+diff --git a/event.v b/event.v
+index 033b1e7..8fef55a 100644
+--- a/event.v
++++ b/event.v
+@@ -83,7 +83,7 @@ pub mut:
+ 	is_handled         bool
+ }
+ 
+-pub enum EventType as u8 {
++pub enum EventType as i32 {
+ 	invalid
+ 	key_down
+ 	key_up
+@@ -111,7 +111,7 @@ pub enum EventType as u8 {
+ 	num
+ }
+ 
+-pub enum MouseButton as u16 {
++pub enum MouseButton as i32 {
+ 	left    = 0
+ 	right   = 1
+ 	middle  = 2
+@@ -160,7 +160,7 @@ pub fn (m Modifier) has_any(modifiers ...Modifier) bool {
+ 	return modifiers.any(u32(m) & u32(it) > 0 || m == it) // .none case
+ }
+ 
+-pub enum KeyCode as u16 {
++pub enum KeyCode as i32 {
+ 	invalid       = 0
+ 	space         = 32
+ 	apostrophe    = 39 //'
